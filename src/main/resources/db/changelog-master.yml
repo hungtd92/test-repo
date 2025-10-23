@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - include:
+      file: changelog/db.changelog-init-01.xml
+      relativeToChangelogFile: true
+
+  - include:
+      file: changelog/db.changelog-init-auth-02.xml
+      relativeToChangelogFile: true

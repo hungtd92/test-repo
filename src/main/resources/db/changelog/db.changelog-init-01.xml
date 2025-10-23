@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="01-init" author="developer">
+        <createTable tableName="class">
+            <column name="id" type="SERIAL" remarks="Primary Key">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="old_name" type="VARCHAR(255)"/>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="note" type="TEXT"/>
+        </createTable>
+
+        <createTable tableName="teacher">
+            <column name="id" type="SERIAL" remarks="Primary Key">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="fullname" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="display_name" type="VARCHAR(255)"/>
+            <column name="department" type="VARCHAR(255)"/>
+            <column name="note" type="TEXT"/>
+        </createTable>
+
+        <createTable tableName="subject">
+            <column name="id" type="SERIAL" remarks="Primary Key">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="note" type="TEXT"/>
+        </createTable>
+
+        <createTable tableName="room">
+            <column name="id" type="SERIAL" remarks="Primary Key">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="location" type="VARCHAR(255)"/>
+            <column name="capacity" type="INT"/>
+            <column name="note" type="TEXT"/>
+        </createTable>
+
+        <createTable tableName="timeslot">
+            <column name="id" type="SERIAL" remarks="Primary Key">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="day_of_week" type="INT"/>
+            <column name="period_index" type="INT"/>
+            <column name="start_time" type="TIME"/>
+            <column name="end_time" type="TIME"/>
+        </createTable>
+
+        <createTable tableName="schedule_entry">
+            <column name="id" type="SERIAL" remarks="Primary Key">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="class_id" type="INT"/>
+            <column name="subject_id" type="INT"/>
+            <column name="teacher_id" type="INT"/>
+            <column name="room_id" type="INT"/>
+            <column name="timeslot_id" type="INT"/>
+            <column name="week_start" type="DATE"/>
+            <column name="note" type="TEXT"/>
+            <column name="locked" type="BOOLEAN" defaultValueBoolean="false"/>
+        </createTable>
+
+        <createTable tableName="room_status">
+            <column name="id" type="SERIAL" remarks="Primary Key">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="room_id" type="INT"/>
+            <column name="date" type="DATE"/>
+            <column name="timeslot_id" type="INT"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="note" type="TEXT"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="system">
+        <addForeignKeyConstraint
+                baseTableName="schedule_entry" baseColumnNames="class_id"
+                constraintName="fk_schedule_entry_class"
+                referencedTableName="class" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="schedule_entry" baseColumnNames="subject_id"
+                constraintName="fk_schedule_entry_subject"
+                referencedTableName="subject" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="schedule_entry" baseColumnNames="teacher_id"
+                constraintName="fk_schedule_entry_teacher"
+                referencedTableName="teacher" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="schedule_entry" baseColumnNames="room_id"
+                constraintName="fk_schedule_entry_room"
+                referencedTableName="room" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="schedule_entry" baseColumnNames="timeslot_id"
+                constraintName="fk_schedule_entry_timeslot"
+                referencedTableName="timeslot" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="room_status" baseColumnNames="room_id"
+                constraintName="fk_room_status_room"
+                referencedTableName="room" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="room_status" baseColumnNames="timeslot_id"
+                constraintName="fk_room_status_timeslot"
+                referencedTableName="timeslot" referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>
